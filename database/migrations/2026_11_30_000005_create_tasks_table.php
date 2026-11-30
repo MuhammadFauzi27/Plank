@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('board_column_id')->constrained('board_columns')->cascadeOnDelete();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->enum('priority', ['low', 'medium', 'high'])->default('medium');
+            $table->enum('priority', ['low', 'medium', 'high', 'urgent'])->default('medium');
             $table->date('due_date')->nullable();
             $table->unsignedInteger('position')->default(0);
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();

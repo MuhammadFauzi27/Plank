@@ -24,7 +24,7 @@
 
     <div class="mb-2 flex flex-wrap items-center gap-1.5">
         @foreach ($c("labels", []) as $label)
-            <x-ui.badge :color="data_get($label, color, gray)">{{ data_get($label, "text") }}</x-ui.badge>
+            <x-ui.badge :color="data_get($label, 'color', 'gray')"><x-ui.avatar :initials="$c('assignee')" size="md" />
         @endforeach
         @if ($priority)
             <x-ui.badge :color="$priorityColor" class="ml-auto">{{ ucfirst($priority) }}</x-ui.badge>
