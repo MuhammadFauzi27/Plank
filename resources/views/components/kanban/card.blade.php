@@ -24,14 +24,16 @@
 
     <div class="mb-2 flex flex-wrap items-center gap-1.5">
         @foreach ($c("labels", []) as $label)
-            <x-ui.badge :color="data_get($label, 'color', 'gray')"><x-ui.avatar :initials="$c('assignee')" size="md" />
+            <x-ui.badge :color="data_get($label, 'color', 'gray')" :hex="data_get($label, 'hex')">{{ data_get($label, 'text') }}</x-ui.badge>
         @endforeach
         @if ($priority)
             <x-ui.badge :color="$priorityColor" class="ml-auto">{{ ucfirst($priority) }}</x-ui.badge>
         @endif
     </div>
 
-    <h3 class="text-sm font-semibold leading-snug text-gray-900">{{ $c("title") }}</h3>
+    <h3 class="text-sm font-semibold leading-snug text-gray-900">
+        <a href="{{ route('tasks.edit', $c('id')) }}" class="hover:text-indigo-600 focus:outline-none focus:underline">{{ $c("title") }}</a>
+    </h3>
 
     @if ($c("description"))
         <p class="mt-1 line-clamp-2 text-xs text-gray-500">{{ $c("description") }}</p>
@@ -68,18 +70,24 @@
 
         <div class="flex items-center gap-1.5">
             @if ($c("assignee"))
-                <x-ui.avatar :initials="$c(assignee)" size="md" />
+                <x-ui.avatar :initials="$c('assignee')" size="md" />
             @endif
 
             @if ($canPrev)
-                <button type="button" aria-label="Pindah ke kolom sebelumnya"
-                        x-data @click="$dispatch('card-move', { id: {{ (int) $c("id") }}, dir: 'prev' })"
-                        class="rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-500 hover:bg-gray-100">←</button>
+                <form method="POST" action="{{ route('tasks.move', $c('id')) }}" class="contents">
+                    @csrf @method('PATCH')
+                    <input type="hidden" name="dir" value="prev">
+                    <button type="submit" aria-label="Pindah ke kolom sebelumnya"
+                            class="rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-500 hover:bg-gray-100">←</button>
+                </form>
             @endif
             @if ($canNext)
-                <button type="button" aria-label="Pindah ke kolom berikutnya"
-                        x-data @click="$dispatch('card-move', { id: {{ (int) $c("id") }}, dir: 'next' })"
-                        class="rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-500 hover:bg-gray-100">→</button>
+                <form method="POST" action="{{ route('tasks.move', $c('id')) }}" class="contents">
+                    @csrf @method('PATCH')
+                    <input type="hidden" name="dir" value="next">
+                    <button type="submit" aria-label="Pindah ke kolom berikutnya"
+                            class="rounded border border-gray-200 px-1.5 py-0.5 text-xs text-gray-500 hover:bg-gray-100">→</button>
+                </form>
             @endif
         </div>
     </div>

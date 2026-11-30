@@ -74,6 +74,10 @@
             <div class="mx-6 mt-4 rounded-md bg-emerald-50 px-4 py-2 text-sm text-emerald-700">{{ session("status") }}</div>
         @endif
 
+        @if (session("error"))
+            <div class="mx-6 mt-4 rounded-md bg-red-50 px-4 py-2 text-sm text-red-700">{{ session("error") }}</div>
+        @endif
+
         <main class="flex-1">{{ $slot }}</main>
     </div>
 </div>

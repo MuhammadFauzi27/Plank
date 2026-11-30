@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Alpine: sembunyikan elemen x-cloak sampai Alpine siap */
+[x-cloak] {
+    display: none !important;
+}
+
 
 :root {
     --green: #16c172;

@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BoardController;
+use App\Http\Controllers\ColumnController;
+use App\Http\Controllers\LabelController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,9 +35,36 @@ Route::middleware('auth')->group(function () {
     Route::resource('boards', BoardController::class)
         ->except(['create', 'edit']);
 
-    // Anggota Tim
+    // Kolom board (hanya pemilik): tambah, ganti nama, hapus
+    Route::resource('boards.columns', ColumnController::class)
+        ->shallow()
+        ->only(['store', 'update', 'destroy']);
+
+    // Task: halaman create (per board), edit/update/destroy (shallow), pindah kolom
+    Route::resource('boards.tasks', TaskController::class)
+        ->shallow()
+        ->only(['create', 'store', 'edit', 'update', 'destroy']);
+
+    Route::patch('/tasks/{task}/move', [TaskController::class, 'move'])
+        ->name('tasks.move');
+
+    // Label board (hanya pemilik)
+    Route::resource('boards.labels', LabelController::class)
+        ->shallow()
+        ->only(['store', 'update', 'destroy']);
+
+    // Anggota Tim (daftar board) + anggota per board
     Route::get('/members', [MemberController::class, 'index'])
         ->name('members.index');
+
+    Route::get('/boards/{board}/members', [MemberController::class, 'show'])
+        ->name('members.show');
+
+    Route::post('/boards/{board}/members', [MemberController::class, 'store'])
+        ->name('members.store');
+
+    Route::delete('/boards/{board}/members/{user}', [MemberController::class, 'destroy'])
+        ->name('members.destroy');
 });
 
 require __DIR__.'/auth.php';

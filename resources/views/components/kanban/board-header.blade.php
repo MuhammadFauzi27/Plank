@@ -1,4 +1,4 @@
-@props(["title", "owner" => null, "sprint" => null, "members" => [], "breadcrumbs" => []])
+@props(["title", "owner" => null, "ownerIsYou" => true, "sprint" => null, "members" => [], "breadcrumbs" => [], "addMemberUrl" => null])
 
 <div {{ $attributes->class("border-b border-gray-200 bg-white px-6 pb-4 pt-3") }}>
     @if ($breadcrumbs)
@@ -15,7 +15,7 @@
         <div>
             <h1 class="text-2xl font-bold text-gray-900">{{ $title }}</h1>
             <div class="mt-2 flex flex-wrap gap-2">
-                @if ($owner) <x-ui.badge color="blue">Pemilik: Anda ({{ $owner }})</x-ui.badge> @endif
+                @if ($owner) <x-ui.badge color="blue">{{ $ownerIsYou ? "Pemilik: Anda ({$owner})" : "Pemilik: {$owner}" }}</x-ui.badge> @endif
                 @if ($sprint) <x-ui.badge color="indigo">{{ $sprint }}</x-ui.badge> @endif
             </div>
         </div>
@@ -23,7 +23,9 @@
         <div class="flex flex-col items-end gap-2">
             <div class="flex items-center gap-2">
                 <x-ui.avatar-stack :users="$members" />
-                <x-ui.button variant="outline" class="!py-1 text-xs">+ Tambah Anggota</x-ui.button>
+                @if ($addMemberUrl)
+                    <x-ui.button :href="$addMemberUrl" variant="outline" class="!py-1 text-xs">+ Tambah Anggota</x-ui.button>
+                @endif
             </div>
             <div class="flex gap-2">{{ $actions ?? "" }}</div>
         </div>

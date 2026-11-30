@@ -167,6 +167,7 @@ class BoardController extends Controller
             'name'      => $board->name,
             'title'     => $board->name,
             'owner'     => $board->owner->email,
+            'owner_is_you' => $board->isOwnedBy($request->user()),
             'sprint'    => null,
             'members'   => $people->map(fn (User $u) => $this->initials($u->name))->all(),
             'assignees' => $people->mapWithKeys(fn (User $u) => [$u->id => $u->name])->all(),
@@ -176,6 +177,7 @@ class BoardController extends Controller
         return view('boards.show', [
             'board'         => $data,
             'boardModel'    => $board, // untuk form/route (mis. route('boards.update', $boardModel))
+            'isOwner'       => $board->isOwnedBy($request->user()),
             'sidebarBoards' => $this->sidebarBoards($request->user(), $board),
         ]);
     }
@@ -231,6 +233,7 @@ class BoardController extends Controller
             'labels'      => $task->labels->map(fn ($label) => [
                 'text'  => $label->name,
                 'color' => self::LABEL_COLORS[strtolower($label->color)] ?? 'gray',
+                'hex'   => $label->color, // warna asli, dipakai x-ui.badge
             ])->all(),
             'due_date'    => $task->due_date?->locale('id')->translatedFormat('d M Y') ?? '-',
             // task di kolom terakhir (Done) tidak ditandai overdue

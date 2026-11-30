@@ -1,7 +1,7 @@
 {{--
   <x-kanban.column title="To Do" color="bg-indigo-500" :count="3" :column-id="1"> ...kartu... </x-kanban.column>
 --}}
-@props(["title", "count" => 0, "color" => "bg-gray-400", "columnId" => null])
+@props(["title", "count" => 0, "color" => "bg-gray-400", "columnId" => null, "createUrl" => null])
 
 <section data-column-id="{{ $columnId }}"
          {{ $attributes->class("flex w-80 shrink-0 flex-col rounded-xl border border-gray-200 bg-gray-100/70") }}>
@@ -17,9 +17,9 @@
     <div class="flex flex-1 flex-col gap-3 px-3 pb-3">
         {{ $slot }}
 
-        <button type="button" x-data @click="$dispatch('card-create', { column: {{ (int) $columnId }} })"
-                class="rounded-lg border border-dashed border-gray-300 bg-white py-2 text-sm text-gray-500 hover:border-indigo-400 hover:text-indigo-600">
+        <a href="{{ $createUrl ?? '#' }}"
+           class="rounded-lg border border-dashed border-gray-300 bg-white py-2 text-center text-sm text-gray-500 hover:border-indigo-400 hover:text-indigo-600">
             + Tambah Kartu Baru
-        </button>
+        </a>
     </div>
 </section>

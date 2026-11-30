@@ -23,8 +23,11 @@
                     </p>
                 </div>
 
-                {{-- TODO: hubungkan ke form undangan (halaman anggota per-board) --}}
-                <x-ui.button class="!px-5 !py-3 shadow-sm">
+                {{-- ke form undangan di board milik user (kalau belum punya, buat board dulu) --}}
+                @php $ownedBoard = $boards->firstWhere('is_owner', true); @endphp
+                <x-ui.button class="!px-5 !py-3 shadow-sm"
+                             :href="$ownedBoard ? route('members.show', $ownedBoard['id']) . '#undang' : null"
+                             x-data="{}" @click="{{ $ownedBoard ? '' : '$dispatch(\'open-modal\', \'create-board\')' }}">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm9-3v6m3-3h-6"/></svg>
                     + Undang Mahasiswa ke Proyek
                 </x-ui.button>
@@ -101,8 +104,7 @@
                         </span>
                     </div>
 
-                    {{-- TODO: arahkan ke halaman anggota & label per-board (design/membersByIdBoard.png) --}}
-                    <a href="#"
+                    <a href="{{ route('members.show', $board['id']) }}"
                        @class([
                            'mt-4 inline-flex items-center justify-center gap-1 rounded-md px-4 py-2.5 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1',
                            'bg-indigo-600 text-white hover:bg-indigo-700' => $board['is_owner'],
