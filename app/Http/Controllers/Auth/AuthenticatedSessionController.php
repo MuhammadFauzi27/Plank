@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('boards.index'));
+        return redirect()->intended(route('boards.index', absolute: false));
     }
 
     /**

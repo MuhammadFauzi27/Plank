@@ -8,12 +8,6 @@
 @endphp
 
 <x-plank-layout title="Boards - Plank">
-    <x-slot:sidebar>
-        @foreach ($ownedBoards->concat($sharedBoards)->unique("id") as $item)
-            <x-sidebar-link :href="route('boards.show', $item)" dot="bg-indigo-500">{{ $item->name }}</x-sidebar-link>
-        @endforeach
-    </x-slot:sidebar>
-
     {{-- view = filter tampilan (client-side), edit = data untuk modal ubah board --}}
     <div class="px-6 pb-10 pt-6"
          x-data="{

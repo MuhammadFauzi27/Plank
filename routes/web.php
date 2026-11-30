@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BoardController;
+use App\Http\Controllers\MemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('boards.index')
+        : view('welcome');
 });
 
 // Dashboard menjadi alias/redirect ke halaman Boards
@@ -25,9 +28,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    // Board
+    // Board (index = daftar card, show = halaman board by id)
     Route::resource('boards', BoardController::class)
         ->except(['create', 'edit']);
+
+    // Anggota Tim
+    Route::get('/members', [MemberController::class, 'index'])
+        ->name('members.index');
 });
 
 require __DIR__.'/auth.php';

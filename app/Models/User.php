@@ -3,11 +3,13 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -46,6 +48,34 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * "Fauzi Rahman" -> "FR", "Fauzi" -> "F". Dipakai di avatar.
+     */
+    protected function initials(): Attribute
+    {
+        return Attribute::get(function () {
+            $letters = collect(preg_split('/\s+/', trim($this->name)))
+                ->filter()
+                ->take(2)
+                ->map(fn ($word) => Str::upper(Str::substr($word, 0, 1)))
+                ->implode('');
+
+            return $letters !== '' ? $letters : '?';
+        });
+    }
+
+    /**
+     * Semua board yang bisa diakses user (milik sendiri + diikuti), tanpa duplikat.
+     * Dipakai di sidebar "Board Favorit".
+     */
+    public function allBoards()
+    {
+        return $this->ownedBoards()->get(['id', 'name'])
+            ->concat($this->boards()->get(['boards.id', 'boards.name']))
+            ->unique('id')
+            ->values();
     }
 
     /**

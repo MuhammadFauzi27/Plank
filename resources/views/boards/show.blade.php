@@ -1,15 +1,10 @@
 <x-plank-layout :title="$board['title'] . ' - Plank'">
-    <x-slot:sidebar>
-        <x-sidebar-link href="#" :active="true" dot="bg-indigo-500">Sprint UTS Frontend</x-sidebar-link>
-        <x-sidebar-link href="#" dot="bg-emerald-500">API Laravel Backend</x-sidebar-link>
-    </x-slot:sidebar>
-
     <x-kanban.board-header
         :title="$board['title']"
         :owner="$board['owner']"
         :sprint="$board['sprint']"
         :members="$board['members']"
-        :breadcrumbs="['Home' => '/', 'Boards' => '#', $board['name'] => null]">
+        :breadcrumbs="['Home' => '/', 'Boards' => route('boards.index'), $board['name'] => null]">
         <x-slot:actions>
             <x-ui.button variant="outline" class="text-xs">Pengaturan Label</x-ui.button>
             <x-ui.button variant="outline" class="text-xs">Kelola Anggota</x-ui.button>

@@ -1,6 +1,7 @@
 {{-- Pemakaian: <x-plank-layout title="..."> ...konten... </x-plank-layout>
-     Slot opsional: sidebar (daftar Board Favorit) --}}
-@props(["title" => "Plank"])
+     Slot opsional: sidebar (default: semua board milik/diikuti user)
+     Prop opsional: searchRoute (nama route tujuan form pencarian di header) --}}
+@props(["title" => "Plank", "searchRoute" => "boards.index"])
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -23,10 +24,25 @@
                     class="text-gray-400 hover:text-indigo-600" aria-label="Buat board baru">+</button>
         </div>
         <x-sidebar-link :href="route('boards.index')" :active="request()->routeIs('boards.index')">Boards</x-sidebar-link>
-        <x-sidebar-link href="#">Anggota Tim</x-sidebar-link>
+        <x-sidebar-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm12 8v-1a4 4 0 0 0-3-3.87M16 4.13a3.5 3.5 0 0 1 0 6.74"/></svg>
+            Anggota Tim
+        </x-sidebar-link>
 
         <p class="mt-6 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-gray-400">Board Favorit</p>
-        {{ $sidebar ?? "" }}
+        @if (isset($sidebar) && ! $sidebar->isEmpty())
+            {{ $sidebar }}
+        @else
+            @php
+                $dots         = ["bg-indigo-500", "bg-emerald-400", "bg-amber-500", "bg-rose-500", "bg-sky-500"];
+                $currentBoard = request()->route("board");
+            @endphp
+            @foreach (auth()->user()->allBoards() as $favorite)
+                <x-sidebar-link :href="route('boards.show', $favorite)"
+                                :active="$currentBoard instanceof \App\Models\Board && $currentBoard->is($favorite)"
+                                :dot="$dots[$loop->index % count($dots)]">{{ $favorite->name }}</x-sidebar-link>
+            @endforeach
+        @endif
 
         @auth
             <div class="mt-auto border-t border-gray-100 pt-3">
@@ -48,7 +64,7 @@
     {{-- AREA UTAMA --}}
     <div class="flex min-w-0 flex-1 flex-col bg-gray-50">
         <header class="flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-6 py-3">
-            <form method="GET" action="{{ route("boards.index") }}" class="w-full max-w-xs">
+            <form method="GET" action="{{ route($searchRoute) }}" class="w-full max-w-xs">
                 <x-ui.search-input name="q" placeholder="Cari tugas atau board..." />
             </form>
             <x-ui.button x-data @click="$dispatch('open-modal', 'create-board')">+ Buat Board Baru</x-ui.button>
