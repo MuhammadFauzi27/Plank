@@ -56,22 +56,32 @@ class BoardController extends Controller
      * route /dashboard ke method ini.)
      */
     public function index(Request $request): View
-    {
-        $user = $request->user();
+{
+    $user   = $request->user();
+    $search = trim((string) $request->query('q', ''));
 
-        $ownedBoards = $user->ownedBoards()
-            ->withCount(['columns', 'tasks'])
-            ->latest()
-            ->get();
+    $filter = fn ($query) => $query->where(function ($q) use ($search) {
+        $q->where('boards.name', 'like', "%{$search}%")
+          ->orWhereHas('tasks', fn ($t) => $t->where('tasks.title', 'like', "%{$search}%"));
+    });
 
-        $sharedBoards = $user->boards()
-            ->with('owner:id,name,email')
-            ->withCount(['columns', 'tasks'])
-            ->latest('boards.created_at')
-            ->get();
+    $ownedBoards = $user->ownedBoards()
+        ->when($search !== '', $filter)
+        ->with('labels:id,board_id,name')
+        ->withCount(['columns', 'tasks'])
+        ->latest()
+        ->get();
 
-        return view('boards.index', compact('ownedBoards', 'sharedBoards'));
-    }
+    $sharedBoards = $user->boards()
+        ->when($search !== '', $filter)
+        ->with(['owner:id,name,email', 'labels:id,board_id,name'])
+        ->withCount(['columns', 'tasks'])
+        ->latest('boards.created_at')
+        ->get();
+
+    return view('boards.index', compact('ownedBoards', 'sharedBoards'));
+}
+
 
     /**
      * Simpan board baru + 3 kolom bawaan (To Do, In Progress, Done).
