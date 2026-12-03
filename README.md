@@ -1,6 +1,13 @@
 # Plank
 
-Aplikasi web manajemen tugas berbasis papan Kanban, dibuat dengan Laravel sebagai **Tugas Pengganti UTS**.
+Aplikasi web manajemen tugas berbasis papan Kanban, dibuat menggunakan Laravel sebagai **Tugas Pengganti UTS**.
+
+## Anggota Kelompok
+
+| Nama | NIM |
+|---|---|
+| Muhammad Fauzi | 10124017 |
+| Aditya Firdaus | 10124005 |
 
 ## Deskripsi Aplikasi
 
@@ -11,29 +18,29 @@ Plank membantu pengguna (terutama mahasiswa yang mengerjakan tugas kelompok) men
 ## Fitur Utama
 
 **1. Authentication**
-- Register, login, dan logout (Laravel Starter Kit / Breeze).
+- Register, login, dan logout menggunakan Laravel Breeze.
 - Semua halaman board hanya bisa diakses setelah login.
 
-**2. Manajemen Board** (CRUD)
+**2. Manajemen Board (CRUD)**
 - Membuat, melihat, mengubah, dan menghapus board.
 - Dashboard menampilkan daftar board milik user dan board yang dibagikan ke user.
 
 **3. Anggota Board**
-- Pemilik board dapat menambahkan atau mengeluarkan anggota (berdasarkan email user yang sudah terdaftar).
+- Pemilik board dapat menambahkan atau mengeluarkan anggota berdasarkan email user yang sudah terdaftar.
 - Hak akses: hanya pemilik yang boleh mengubah/menghapus board dan mengelola anggota; anggota hanya bisa bekerja di dalam board (diatur dengan Policy).
 
-**4. Manajemen Kolom** (CRUD)
+**4. Manajemen Kolom (CRUD)**
 - Menambah, mengubah nama, menghapus, dan mengatur urutan kolom dalam board.
 
-**5. Manajemen Task / Kartu** (CRUD)
+**5. Manajemen Task / Kartu (CRUD)**
 - Menambah, mengubah, dan menghapus task.
 - Data task: judul, deskripsi, prioritas (low/medium/high), tenggat, penanggung jawab (salah satu anggota board), dan label.
-- Memindahkan task antar kolom (tombol pindah kiri/kanan atau dropdown kolom; drag & drop opsional jika waktu cukup).
+- Memindahkan task antar kolom.
 
-**6. Manajemen Label** (CRUD)
+**6. Manajemen Label (CRUD)**
 - Membuat label berwarna per board (contoh: Backend, Frontend, Urgent), lalu memasang beberapa label ke satu task.
 
-**7. Fitur Tambahan (sederhana)**
+**7. Fitur Tambahan**
 - Pencarian task berdasarkan judul dan filter berdasarkan prioritas atau penanggung jawab.
 - Penanda visual untuk task yang sudah lewat tenggat.
 
@@ -46,7 +53,7 @@ Plank membantu pengguna (terutama mahasiswa yang mengerjakan tugas kelompok) men
 | Authentication | Laravel Breeze (register, login, logout) |
 | CRUD minimal 3-4 tabel | `boards`, `board_columns`, `tasks`, `labels` |
 | Routing & Controller | Resource controller: `BoardController`, `BoardColumnController`, `TaskController`, `LabelController`, `BoardMemberController` |
-| Model, Migration, Eloquent | Relasi one-to-many dan many-to-many (lihat bagian database) |
+| Model, Migration, Eloquent | Relasi one-to-many dan many-to-many |
 | Form & Validasi | `FormRequest` / `$request->validate()` di setiap form tambah dan ubah |
 | Blade / View | Layout Blade dengan komponen dan partial, tampilan memakai Bootstrap |
 | Keamanan dasar | `@csrf` pada semua form, `@method` untuk PUT/DELETE, mass assignment dijaga dengan `$fillable` |
@@ -70,87 +77,132 @@ Struktur lengkap ada di file [`plank.sql`](plank.sql).
 Tabel bawaan Laravel (`password_reset_tokens`, `sessions`, dll.) juga ikut dibuat oleh migration.
 
 **Relasi antartabel:**
-- `User` 1 - N `Board` (pemilik board)
-- `User` N - N `Board` lewat `board_members` (anggota board)
-- `Board` 1 - N `BoardColumn`
-- `BoardColumn` 1 - N `Task`
-- `Board` 1 - N `Label`
-- `Task` N - N `Label` lewat `label_task`
-- `Task` N - 1 `User` sebagai pembuat (`created_by`) dan sebagai penanggung jawab (`assigned_to`)
+- `User` 1 - N `Board` (pemilik board).
+- `User` N - N `Board` lewat `board_members` (anggota board).
+- `Board` 1 - N `BoardColumn`.
+- `BoardColumn` 1 - N `Task`.
+- `Board` 1 - N `Label`.
+- `Task` N - N `Label` lewat `label_task`.
+- `Task` N - 1 `User` sebagai pembuat (`created_by`) dan sebagai penanggung jawab (`assigned_to`).
 
 ## Teknologi yang Digunakan
 
-- PHP 8.2+ dan Laravel 11/12
-- MySQL
-- Blade Template
-- Bootstrap 5
-- Laravel Breeze (authentication)
-- Composer dan npm
-- Git dan GitHub
+- PHP 8.4+ dan Laravel 11/12.
+- MySQL.
+- Blade Template.
+- Bootstrap 5.
+- Laravel Breeze (authentication).
+- Composer dan npm.
+- Git dan GitHub.
 
 ## Cara Menjalankan Aplikasi
 
-1. **Clone repository**
-   ```bash
-   git clone <link-repository-github>
-   cd plank
-   ```
+### 1. Clone Repository
 
-2. **Install dependency**
-   ```bash
-   composer install
-   npm install && npm run build
-   ```
+```bash
+git clone <https://github.com/MuhammadFauzi27/Plank.git>
+cd plank
+```
 
-3. **Salin file environment dan buat app key**
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
+### 2. Install Dependency
 
-4. **Buat database di MySQL**, misalnya dengan nama `plank`, lalu atur koneksi di file `.env`:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=plank
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
+Install dependency Laravel menggunakan Composer:
 
-5. **Jalankan migration dan seeder**
-   ```bash
-   php artisan migrate --seed
-   ```
-   Alternatif: import file `plank.sql` lewat phpMyAdmin atau MySQL CLI (sudah termasuk data contoh).
+```bash
+composer install
+```
 
-6. **Jalankan aplikasi**
-   ```bash
-   php artisan serve
-   ```
-   Buka `http://127.0.0.1:8000`.
+Install dependency frontend dan build asset:
 
-**Akun contoh (dari seeder):**
+```bash
+npm install
+npm run build
+```
 
-| Email | Password |
-|---|---|
-| satu@example.com | password |
-| dua@example.com | password |
+### 3. Konfigurasi Environment
 
-> File `.env` tidak di-commit ke GitHub. Gunakan `.env.example` sebagai acuan.
+Salin file `.env.example` menjadi `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Buat application key:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Buat Database MySQL
+
+Buat database baru melalui MySQL atau phpMyAdmin. Contohnya menggunakan nama database `plank`.
+
+Kemudian sesuaikan konfigurasi database pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=plank
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` dengan konfigurasi MySQL masing-masing.
+
+### 5. Jalankan Migration
+
+Jalankan migration untuk membuat seluruh struktur tabel database:
+
+```bash
+php artisan migrate
+```
+
+### 6. Jalankan Database Seeder
+
+Jalankan seeder untuk memasukkan data awal dan akun pengguna demo:
+
+```bash
+php artisan db:seed --class=DatabaseSeeder
+```
+
+Seeder akan membuat dua akun demo yang dapat digunakan untuk login.
+
+> Jalankan seeder setelah migration berhasil. Pastikan konfigurasi `DatabaseSeeder` sudah memanggil seeder yang membuat kedua akun demo.
+
+### 7. Jalankan Aplikasi
+
+Jalankan server Laravel menggunakan perintah:
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Akun Login Demo
+
+Gunakan akun berikut untuk masuk ke aplikasi setelah menjalankan migration dan seeder.
+
+| Nama | Email | Password |
+|---|---|---|
+| Demo Satu | satu@example.com | satu@example.com |
+| Demo Dua | dua@example.com | dua@example.com |
+
+**Informasi akun:**
+- Akun dibuat secara otomatis melalui database seeder.
+- Password masing-masing akun sama dengan email.
+- Tidak perlu melakukan registrasi manual untuk menggunakan akun demo.
 
 ## Pembagian Tugas Anggota
 
-| Anggota | Tugas |
-|---|---|
-| Anggota 1 | Setup project dan authentication, tabel Board dan Board Member, CRUD Board, Policy/authorization, routing, README |
-| Anggota 2 | Tabel Kolom, Task, dan Label, CRUD Kolom/Task/Label, Blade/View, validasi, fitur pindah task dan pencarian |
-
-*(Sesuaikan dengan pekerjaan yang benar-benar dikerjakan masing-masing.)*
-
-## Anggota Kelompok
-
-| Nama | NIM | Kelas |
+| Anggota | NIM | Tugas |
 |---|---|---|
-| (isi nama anggota 1) | (NIM) | (kelas) |
-| (isi nama anggota 2) | (NIM) | (kelas) |
+| Muhammad Fauzi | 10124017 | Seluruh Model aplikasi, controller selain auth, perencanaan aplikasi. |
+| Aditya Firdaus | 10124005 | Seluruh View aplikasi, controller auth, desain aplikasi, perencanaan aplikasi. |
+
+*Pembagian tugas dapat disesuaikan dengan pekerjaan yang benar-benar dikerjakan masing-masing anggota.*
