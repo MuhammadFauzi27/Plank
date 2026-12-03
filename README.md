@@ -100,7 +100,7 @@ Tabel bawaan Laravel (`password_reset_tokens`, `sessions`, dll.) juga ikut dibua
 ### 1. Clone Repository
 
 ```bash
-git clone <https://github.com/MuhammadFauzi27/Plank.git>
+git clone https://github.com/MuhammadFauzi27/Plank.git
 cd plank
 ```
 
