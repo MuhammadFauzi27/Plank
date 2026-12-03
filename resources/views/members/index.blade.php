@@ -8,12 +8,12 @@
 
         {{-- HERO --}}
         <section class="relative overflow-hidden rounded-2xl border border-gray-200 bg-white px-8 py-7 shadow-sm">
-            <div class="pointer-events-none absolute -right-16 top-0 h-full w-96 bg-gradient-to-l from-indigo-50 via-indigo-50/40 to-transparent"></div>
+            <div class="pointer-events-none absolute -right-16 top-0 h-full w-96 bg-gradient-to-l from-orange-50 via-orange-50/40 to-transparent"></div>
 
             <div class="relative flex flex-wrap items-center justify-between gap-6">
                 <div class="max-w-2xl">
                     <p class="flex flex-wrap items-center gap-2 text-[11px]">
-                        <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 font-medium text-indigo-700">Tabel Pivot: users • board_members • boards</span>
+                        <span class="rounded-full bg-orange-100 px-2.5 py-0.5 font-medium text-orange-700">Tabel Pivot: users • board_members • boards</span>
                         <span class="text-gray-500">Versi Laravel: {{ $laravelMajor }}.x Breeze Auth</span>
                     </p>
                     <h1 class="mt-2 text-4xl font-bold tracking-tight text-gray-900">Direktori Tim &amp; Kolaborasi Board</h1>
@@ -39,7 +39,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <h2 class="text-lg font-bold text-gray-900">Pilih Board untuk Kelola Anggota &amp; Hak Akses</h2>
-                    <x-ui.badge color="indigo" class="!rounded-full !px-2.5">{{ $boards->count() }} Boards</x-ui.badge>
+                    <x-ui.badge color="orange" class="!rounded-full !px-2.5">{{ $boards->count() }} Boards</x-ui.badge>
                 </div>
                 <p class="mt-1 text-sm text-gray-500">Setiap board memiliki isolasi daftar anggota, izin modifikasi kartu, dan palet label tersendiri.</p>
             </div>
@@ -48,7 +48,7 @@
                 @if (request('q')) <input type="hidden" name="q" value="{{ request('q') }}"> @endif
                 <label for="sort">Urutkan:</label>
                 <select id="sort" name="sort" onchange="this.form.submit()"
-                        class="rounded-md border-0 bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-gray-800 shadow-sm focus:ring-2 focus:ring-indigo-500">
+                        class="rounded-md border-0 bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-gray-800 shadow-sm focus:ring-2 focus:ring-orange-500">
                     @foreach ($sorts as $value => $label)
                         <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
                     @endforeach
@@ -59,7 +59,7 @@
         @if (request('q'))
             <p class="mt-3 text-sm text-gray-500">
                 Hasil pencarian untuk <strong class="text-gray-800">"{{ request('q') }}"</strong> ·
-                <a href="{{ route('members.index') }}" class="text-indigo-600 hover:underline">Hapus pencarian</a>
+                <a href="{{ route('members.index') }}" class="text-orange-600 hover:underline">Hapus pencarian</a>
             </p>
         @endif
 
@@ -69,7 +69,7 @@
                 <article class="flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md">
                     {{-- peran user di board ini --}}
                     @if ($board['is_owner'])
-                        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-indigo-100 px-3 py-1.5 text-[11px] font-medium leading-tight text-indigo-700">
+                        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1.5 text-[11px] font-medium leading-tight text-orange-700">
                             <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/></svg>
                             Anda: Pemilik (Owner)
                         </span>
@@ -106,9 +106,9 @@
 
                     <a href="{{ route('members.show', $board['id']) }}"
                        @class([
-                           'mt-4 inline-flex items-center justify-center gap-1 rounded-md px-4 py-2.5 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1',
-                           'bg-indigo-600 text-white hover:bg-indigo-700' => $board['is_owner'],
-                           'bg-indigo-50 text-gray-800 hover:bg-indigo-100' => ! $board['is_owner'],
+                           'mt-4 inline-flex items-center justify-center gap-1 rounded-md px-4 py-2.5 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-1',
+                           'bg-orange-600 text-white hover:bg-orange-700' => $board['is_owner'],
+                           'bg-orange-50 text-gray-800 hover:bg-orange-100' => ! $board['is_owner'],
                        ])>
                         Kelola Anggota &amp; Label <span aria-hidden="true">→</span>
                     </a>
@@ -119,7 +119,7 @@
                         Tidak ada board yang cocok dengan pencarianmu.
                     @else
                         Kamu belum tergabung di board mana pun.
-                        <a href="{{ route('boards.index') }}" class="font-medium text-indigo-600 hover:underline">Buat board pertamamu</a>.
+                        <a href="{{ route('boards.index') }}" class="font-medium text-orange-600 hover:underline">Buat board pertamamu</a>.
                     @endif
                 </p>
             @endforelse

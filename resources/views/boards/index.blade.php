@@ -18,7 +18,7 @@
         {{-- HEADER --}}
         <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="max-w-2xl">
-                <p class="text-[11px] font-semibold uppercase tracking-wide text-indigo-600">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-orange-600">
                     Ruang Kerja Mahasiswa
                     <span class="font-normal normal-case text-gray-500">• Semester {{ $semester }} {{ $periode }}</span>
                 </p>
@@ -35,9 +35,9 @@
                         <x-ui.button variant="outline">⚲ Filter</x-ui.button>
                     </x-slot:trigger>
                     <x-slot:content>
-                        <button type="button" @click="view = 'all'"    class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100" :class="view === 'all' && 'font-semibold text-indigo-700'">Semua board</button>
-                        <button type="button" @click="view = 'owned'"  class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100" :class="view === 'owned' && 'font-semibold text-indigo-700'">Milik saya</button>
-                        <button type="button" @click="view = 'shared'" class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100" :class="view === 'shared' && 'font-semibold text-indigo-700'">Dibagikan ke saya</button>
+                        <button type="button" @click="view = 'all'"    class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100" :class="view === 'all' && 'font-semibold text-orange-700'">Semua board</button>
+                        <button type="button" @click="view = 'owned'"  class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100" :class="view === 'owned' && 'font-semibold text-orange-700'">Milik saya</button>
+                        <button type="button" @click="view = 'shared'" class="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100" :class="view === 'shared' && 'font-semibold text-orange-700'">Dibagikan ke saya</button>
                     </x-slot:content>
                 </x-dropdown>
 
@@ -48,13 +48,13 @@
         @if (request("q"))
             <p class="mt-4 text-sm text-gray-500">
                 Hasil pencarian untuk <strong class="text-gray-800">"{{ request("q") }}"</strong> ·
-                <a href="{{ route("boards.index") }}" class="text-indigo-600 hover:underline">Hapus pencarian</a>
+                <a href="{{ route("boards.index") }}" class="text-orange-600 hover:underline">Hapus pencarian</a>
             </p>
         @endif
 
         {{-- PAPAN MILIK SAYA --}}
         <div x-show="view === 'all' || view === 'owned'">
-            <x-boards.section title="Papan Milik Saya (Owner)" :count="$ownedBoards->count()" bar="bg-indigo-600"
+            <x-boards.section title="Papan Milik Saya (Owner)" :count="$ownedBoards->count()" bar="bg-orange-600"
                               hint="Hak penuh: Kelola kartu, undang teman, ubah & hapus papan.">
                 @foreach ($ownedBoards as $board)
                     <x-boards.card :board="$board" :owned="true">
@@ -80,8 +80,8 @@
 
                 {{-- kartu "Tambah Board Baru" --}}
                 <button type="button" @click="$dispatch('open-modal', 'create-board')"
-                        class="flex min-h-[11rem] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 bg-white/60 p-6 text-center transition hover:border-indigo-400 hover:bg-indigo-50/40">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-xl text-indigo-600">+</span>
+                        class="flex min-h-[11rem] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 bg-white/60 p-6 text-center transition hover:border-orange-400 hover:bg-orange-50/40">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-xl text-orange-600">+</span>
                     <span class="text-sm font-semibold text-gray-800">Tambah Board Baru</span>
                     <span class="max-w-[14rem] text-xs text-gray-500">Buat papan kerja kelompok baru untuk mata kuliah lain.</span>
                 </button>
@@ -114,14 +114,14 @@
                 <div class="mt-4">
                     <label class="text-sm font-medium text-gray-700">Nama board</label>
                     <input name="name" x-model="edit.name" required maxlength="255"
-                           class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                           class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-orange-500 focus:ring-orange-500">
                     @if (old("_modal") === "edit-board") <x-input-error :messages="$errors->get('name')" class="mt-1" /> @endif
                 </div>
 
                 <div class="mt-4">
                     <label class="text-sm font-medium text-gray-700">Deskripsi</label>
                     <textarea name="description" x-model="edit.description" rows="3" maxlength="1000"
-                              class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                              class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-orange-500 focus:ring-orange-500"></textarea>
                 </div>
 
                 <div class="mt-6 flex justify-end gap-2">

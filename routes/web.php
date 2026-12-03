@@ -8,10 +8,10 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
+// Landing page = halaman login.
+// User yang sudah login otomatis diteruskan ke Boards oleh middleware guest.
 Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('boards.index')
-        : view('welcome');
+    return redirect()->route('login');
 });
 
 // Dashboard menjadi alias/redirect ke halaman Boards

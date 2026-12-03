@@ -32,7 +32,7 @@
     </div>
 
     <h3 class="text-sm font-semibold leading-snug text-gray-900">
-        <a href="{{ route('tasks.edit', $c('id')) }}" class="hover:text-indigo-600 focus:outline-none focus:underline">{{ $c("title") }}</a>
+        <a href="{{ route('tasks.edit', $c('id')) }}" class="hover:text-orange-600 focus:outline-none focus:underline">{{ $c("title") }}</a>
     </h3>
 
     @if ($c("description"))

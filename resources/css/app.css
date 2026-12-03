@@ -9,12 +9,12 @@
 
 
 :root {
-    --green: #16c172;
-    --green-hover: #0fa968;
-    --green-dark: #14532d;
-    --green-soft: #d9fbe8;
-    --page-bg: #f5faf6;
-    --border: #e1ebe3;
+    --green: #d2742b;
+    --green-hover: #b25e20;
+    --green-dark: #8c4a1b;
+    --green-soft: #ffeedd;
+    --page-bg: #fffaf5;
+    --border: #f1e4d6;
     --text: #1f2937;
     --muted: #64748b;
 }

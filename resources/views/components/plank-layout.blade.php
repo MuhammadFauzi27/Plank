@@ -21,7 +21,7 @@
         <div class="flex items-center justify-between px-3 pb-1">
             <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Workspace</p>
             <button type="button" x-data @click="$dispatch('open-modal', 'create-board')"
-                    class="text-gray-400 hover:text-indigo-600" aria-label="Buat board baru">+</button>
+                    class="text-gray-400 hover:text-orange-600" aria-label="Buat board baru">+</button>
         </div>
         <x-sidebar-link :href="route('boards.index')" :active="request()->routeIs('boards.index')">Boards</x-sidebar-link>
         <x-sidebar-link :href="route('members.index')" :active="request()->routeIs('members.*')">
@@ -34,7 +34,7 @@
             {{ $sidebar }}
         @else
             @php
-                $dots         = ["bg-indigo-500", "bg-emerald-400", "bg-amber-500", "bg-rose-500", "bg-sky-500"];
+                $dots         = ["bg-orange-500", "bg-emerald-400", "bg-amber-500", "bg-rose-500", "bg-sky-500"];
                 $currentBoard = request()->route("board");
             @endphp
             @foreach (auth()->user()->allBoards() as $favorite)

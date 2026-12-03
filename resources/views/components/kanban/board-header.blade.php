@@ -5,7 +5,7 @@
         <nav class="mb-2 text-xs text-gray-500">
             @foreach ($breadcrumbs as $label => $url)
                 @if (! $loop->first) <span class="mx-1">/</span> @endif
-                @if ($url) <a href="{{ $url }}" class="hover:text-indigo-600">{{ $label }}</a>
+                @if ($url) <a href="{{ $url }}" class="hover:text-orange-600">{{ $label }}</a>
                 @else <span class="text-gray-700">{{ $label }}</span> @endif
             @endforeach
         </nav>
@@ -16,7 +16,7 @@
             <h1 class="text-2xl font-bold text-gray-900">{{ $title }}</h1>
             <div class="mt-2 flex flex-wrap gap-2">
                 @if ($owner) <x-ui.badge color="blue">{{ $ownerIsYou ? "Pemilik: Anda ({$owner})" : "Pemilik: {$owner}" }}</x-ui.badge> @endif
-                @if ($sprint) <x-ui.badge color="indigo">{{ $sprint }}</x-ui.badge> @endif
+                @if ($sprint) <x-ui.badge color="orange">{{ $sprint }}</x-ui.badge> @endif
             </div>
         </div>
 

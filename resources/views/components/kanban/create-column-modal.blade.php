@@ -12,7 +12,7 @@
         <div class="mt-4">
             <label for="cc-name" class="text-sm font-medium text-gray-700">Nama kolom</label>
             <input id="cc-name" name="name" value="{{ $reopen ? old('name') : '' }}" required maxlength="255"
-                   class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                   class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-orange-500 focus:ring-orange-500"
                    placeholder="mis. Code Review">
             @if ($reopen) <x-input-error :messages="$errors->get('name')" class="mt-1" /> @endif
         </div>

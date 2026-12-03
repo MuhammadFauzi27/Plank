@@ -12,7 +12,7 @@
             @csrf @method('PATCH')
             <label class="text-[11px] font-medium text-gray-500" for="col-name-{{ $columnId }}">Ganti nama kolom</label>
             <input id="col-name-{{ $columnId }}" name="name" value="{{ $title }}" required maxlength="255"
-                   class="mt-1 w-full rounded-md border-gray-300 py-1 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                   class="mt-1 w-full rounded-md border-gray-300 py-1 text-sm focus:border-orange-500 focus:ring-orange-500">
             <x-ui.button type="submit" class="mt-2 w-full !py-1 text-xs">Simpan</x-ui.button>
         </form>
 

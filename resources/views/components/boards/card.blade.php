@@ -10,10 +10,10 @@
           owner (untuk board dibagikan) dan labels (opsional).
 --}}
 @props(["board", "owned" => true])
-<article {{ $attributes->class("group relative flex flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md") }}>
+<article {{ $attributes->class("group relative flex flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-orange-300 hover:shadow-md") }}>
     <div class="mb-3 flex items-center justify-between gap-2">
         @if ($owned)
-            <x-ui.badge color="indigo">👤 Pemilik</x-ui.badge>
+            <x-ui.badge color="orange">👤 Pemilik</x-ui.badge>
         @else
             <x-ui.badge color="green">👥 Anggota</x-ui.badge>
             <span class="truncate text-xs text-gray-500" title="Pemilik board">✉ {{ $board->owner?->email }}</span>
@@ -23,9 +23,9 @@
         @endisset
     </div>
 
-    <h3 class="line-clamp-2 text-base font-semibold leading-snug text-gray-900 group-hover:text-indigo-700">
+    <h3 class="line-clamp-2 text-base font-semibold leading-snug text-gray-900 group-hover:text-orange-700">
         <a href="{{ route("boards.show", $board) }}"
-           class="rounded after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">{{ $board->name }}</a>
+           class="rounded after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">{{ $board->name }}</a>
     </h3>
     <p class="mt-1 line-clamp-2 min-h-[2rem] text-xs text-gray-500">{{ $board->description ?: "Belum ada deskripsi." }}</p>
 
@@ -47,7 +47,7 @@
             <x-ui.button :href="route('boards.show', $board)" class="!py-1 text-xs">Buka Board →</x-ui.button>
         @else
             <x-ui.button :href="route('boards.show', $board)" variant="ghost"
-                         class="!py-1 bg-indigo-50 text-xs !text-indigo-700 hover:!bg-indigo-100">Buka Board →</x-ui.button>
+                         class="!py-1 bg-orange-50 text-xs !text-orange-700 hover:!bg-orange-100">Buka Board →</x-ui.button>
         @endif
     </div>
 </article>

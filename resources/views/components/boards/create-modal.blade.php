@@ -11,7 +11,8 @@
         <div class="mt-4">
             <label for="cb-name" class="text-sm font-medium text-gray-700">Nama board</label>
             <input id="cb-name" name="name" value="{{ $reopen ? old("name") : "" }}" required maxlength="255"
-                   class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                   class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-orange
+                   -500 focus:ring-orange-500"
                    placeholder="mis. Proyek Sistem Basis Data">
             @if ($reopen) <x-input-error :messages="$errors->get('name')" class="mt-1" /> @endif
         </div>
@@ -19,7 +20,7 @@
         <div class="mt-4">
             <label for="cb-desc" class="text-sm font-medium text-gray-700">Deskripsi (opsional)</label>
             <textarea id="cb-desc" name="description" rows="3" maxlength="1000"
-                      class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-indigo-500 focus:ring-indigo-500">{{ $reopen ? old("description") : "" }}</textarea>
+                      class="mt-1 w-full rounded-md border-gray-300 text-sm focus:border-orange-500 focus:ring-orange-500">{{ $reopen ? old("description") : "" }}</textarea>
             @if ($reopen) <x-input-error :messages="$errors->get('description')" class="mt-1" /> @endif
         </div>
 

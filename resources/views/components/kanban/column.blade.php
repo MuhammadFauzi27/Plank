@@ -18,7 +18,7 @@
         {{ $slot }}
 
         <a href="{{ $createUrl ?? '#' }}"
-           class="rounded-lg border border-dashed border-gray-300 bg-white py-2 text-center text-sm text-gray-500 hover:border-indigo-400 hover:text-indigo-600">
+           class="rounded-lg border border-dashed border-gray-300 bg-white py-2 text-center text-sm text-gray-500 hover:border-orange-400 hover:text-orange-600">
             + Tambah Kartu Baru
         </a>
     </div>
